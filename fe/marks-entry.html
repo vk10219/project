@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        darkMode: "media",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4f46e5", // Indigo 600
+              secondary: "#4338ca" /* Indigo 700 */,
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+     
+
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900  text-gray-100">
+<header>
+  <div class="max-w-6xl mx-auto p-4">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold">Student Management Information System</h1>
+
+
+      <!-- Dark Mode Toggle -->
+      <button onclick="toggleDarkMode()"
+        class="px-4 py-2 rounded bg-gray-800 text-white dark:bg-yellow-400 dark:text-black">
+        🌙 Toggle Dark Mode
+      </button>
+    </div>
+
+</div>
+<div>
+            <div class="text-center text-blue-900 text-xl">Marks-Entry User Interface</div>        
+</div>
+
+<main>
+<div>
+
+        <div class="flex border-1 border-gray-400 relative overflow-x-auto mt-6 justify-end gap-3">
+
+    <label class="text-blue-900 text-lg m-4 "for="year">Academic Year:</label>
+<select class="text-blue-900 text-lg m-4" name="year" id="year" required>
+        
+    <option class="text-blue-900">Select year</option>
+    <option value="2079">2079 </option>
+    <option value="2080">2080 </option>
+    <option value="2081">2081 </option>
+    <option value="2082">2082 </option>
+    <option value="2083">2083 </option>
+    <option value="2084">2084 </option>
+</select>
+
+<label class="text-blue-900 text-xl m-4 relative overflow-x-auto mt-6">Class:</label>
+    <select class="text-blue-900 text-xl m-4" name="clss" id="clss" required>
+        <option value="Select class">Select class</option>
+        <option value="nur">NUR </option>
+        <option value="pg">PG </option>
+        <option value="lkg">LKG </option>
+        <option value="ukg">UKG </option>
+        <option value="clss1">1 </option>
+        <option value="clss2">2 </option>
+        <option value="clss3">3 </option>
+        <option value="cls4">4 </option>
+        <option value="clss5">5 </option>
+        <option value="clss6">6 </option>
+        <option value="clss7">7 </option>
+        <option value="clss8">8 </option>
+        <option value="clss9">9 </option>
+        <option value="clss10">10 </option>
+        <option value="clss11">11 </option>
+        <option value="clss12">12</option>
+</select>
+
+<button>
+<a href="#" class=" text-black-500 border-1 rounded-full px-10 bg-blue-400 py-2 hover:bg-blue-300" >Load data</a>
+</button>
+</div>
+</main>
+
+
+<div>
+        <button onclick="toggleDiv()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+  Show subects
+</button>
+
+
+<div id="toggled-div" class=" flex relative overflow-x-auto mt-6p-4 bg-gray-200 border border-gray-400">
+
+  <div class="Mydiv grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-1 bg-gray-200 m-2">   
+    <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="eng-th-chk" class="column-toggle" data-col="col-eng-th" checked>
+      <span>English TH</span>
+    </label>
+
+    <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="eng-pr-chk" class="column-toggle" data-col="col-eng-pr" checked>
+      <span>English PR</span>
+    </label>
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="nep-th-chk" class="column-toggle" data-col="col-nep-th" checked>
+      <span>Nepali TH</span>
+    </label>
+
+
+       <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="nep-pr-chk" class="column-toggle" data-col="col-nep-pr" checked>
+      <span>Nepali PR</span>
+    </label>
+
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="sci-th-chk" class="column-toggle" data-col="col-sci-th" checked>
+      <span>Science TH</span>
+    </label>
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="sci-pr-chk" class="column-toggle" data-col="col-sci-pr" checked>
+      <span>Science PR</span>
+    </label>
+
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="math-th-chk" class="column-toggle" data-col="col-math-th" checked>
+      <span>Mathematics TH</span>
+    </label>
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="math-pr-chk" class="column-toggle" data-col="col-math-pr" checked>
+      <span>Mathematics PR</span>
+    </label>
+
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="soc-th-chk" class="column-toggle" data-col="col-soc-th" checked>
+      <span>Social TH</span>
+    </label>
+     
+
+    <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="soc-pr-chk" class="column-toggle" data-col="col-soc-pr" checked>
+      <span>Social PR</span>
+    </label>
+
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="comp-th-chk" class="column-toggle" data-col="col-comp-th" checked>
+      <span>Computer TH</span>
+    </label>
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="comp-pr-chk" class="column-toggle" data-col="col-Comp-TH" checked>
+      <span>Computer PR</span>
+    </label>
+
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="o-math-th-chk" class="column-toggle" data-col="col-OM-TH" checked>
+      <span>OPT Math TH</span>
+    </label>
+
+     <label class="inline-flex items-center space-x-2">
+      <input type="checkbox" id="o-math-pr-chk" class="column-toggle" data-col="col-OM-PR" checked>
+      <span>OPT Math PR</span>
+     </label>
+</div>
+</div>
+</div>
+
+<table class=" relative overflow-x-auto mt-6 min-w-[1400px] w-full border text-sm">
+        <thead class="bg-gray-100 text-sm relative overflow-x-auto mt-6">
+            <tr>               
+                <th class="p-2 border" id="s-no-header">SNo.</th>
+                <th class="p-2 border" id="emis-no-header">EMIS No </th>
+                <th class="p-2 border" id="name-header">Full Name</th>
+                <th class="p-2 border" id="eng-th-header">English TH</th> 
+                <th class="p-2 border" id="eng-pr-header">English PR</th>
+                <th class="p-2 border" id="nep-th-header">Nepali TH</th>
+                 <th class="p-2 border" id="nep-pr-header">Nepali PR</th>
+                <th class="p-2 border" id="sci-th-header">Science TH</th>
+                <th class="p-2 border" id="sci-pr-header">Science PR </th>
+                <th class="p-2 border" id="math-th-header">Math TH</th>
+                <th class="p-2 border" id="math-pr-header">Math PR</th>
+                <th class="p-2 border" id="soc-th-header">Social TH</th>
+                <th class="p-2 border" id="soc-pr-header">Social PR</th>
+                <th class="p-2 border" id="comp-th-header">Computer TH</th>
+                <th class="p-2 border" id="comp-pr-header">Computer PR</th>
+                <th class="p-2 border" id="nep-basha-th-header">Local subject TH</th>
+                <th class="p-2 border" id="nep-basha-pr-header">Local subject PR</th>
+                <th class="p-2 border" id="o-math-th-header">OPT Math TH</th>
+                <th class="p-2 border" id="o-math-pr-header">Opt Math PR</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            
+    <!--  data input -->
+    <tr>
+    <td class="border column-data relative overflow-x-auto mt-6 " id="s-no-data">2</td>            
+
+        <td class="p-2 border column-data" id="emis-no-data">2434324343000</td>
+        <td class="p-2 border column-data" id="name-data">Lila Basnet</td>
+        <td class="w-1/2 p-2 border border-gray-300 column-data" id="eng-th-data">
+        
+                <input type="text" maxlength="2" width="5" id ="eng-th-data" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="eng-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+
+       <td class="w-1/2 p-2 border border-gray-300 column-data" id="nep-th-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td> 
+       
+       <td class="w-1/2 p-2 border border-gray-300 column-data" id="nep-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td> 
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="sci-th-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="sci-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="math-th-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+        
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="math-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+
+
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="soc-th-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="soc-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+
+
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="comp-th-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="comp-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+
+
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="local-sub-th-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="local-sub-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+
+
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="o-math-th-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+        </td>
+
+        
+<td class="w-1/2 p-2 border border-gray-300 column-data" id="o-math-pr-data">
+            <input type="text" maxlength="2" width="5" class="bg-gray-100 border-1 w-12 px-3 py-2">
+</td>
+
+            </tr>
+
+
+        </tbody>
+</table>
+
+    <div class="flex justify-end">
+
+        <button>
+                <a href="#" class="bg-gray-500 border-1 text-white rounded-full px-10 py-2 hover:bg-blue-500" >Save data</a>
+        </button>
+    </div>
+
+<script>
+
+// toggle subject headings
+document.querySelectorAll(".column-toggle").forEach(toggle => {
+      toggle.addEventListener("change", () => {
+        const colClass = toggle.dataset.col;
+        document.querySelectorAll("." + colClass).forEach(cell => {
+          cell.classList.toggle("hidden", !toggle.checked);
+        });
+      });
+    });
+
+document.getElementById('eng-th-chk').addEventListener('click', function() {
+        const columnHeader = document.getElementById('eng-th-header');
+        const columnData = document.getElementById('eng-th-data');
+        const columnDataCells = document.querySelectorAll('.column-data:nth-child(1)'); // Select all cells in the second column
+        columnHeader.classList.toggle('hidden'); 
+        columnData.classList.toggle('hidden'); 
+    ength.classList.toggle('hidden'); // Toggle visibility of header
+    eng-th-data.classList.toggle('hidden');
+        columnDataCells.forEach(cell => {              
+                cell.classList.toggle('hidden'); // Toggle visibility of data cells
+        });
+});
+
+document.getElementById('eng-pr-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('eng-pr-header');
+    const columnData = document.getElementById('eng-pr-data');
+        const columnDataCells = document.querySelectorAll('.column-data:nth-child(2)'); // Select all cells in the second column
+        columnHeader.classList.toggle('hidden');
+        columnData.classList.toggle('hidden'); 
+    engpr.classList.toggle('hidden'); // Toggle visibility of header
+    eng-pr-data.classList.toggle('hidden');
+            columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+document.getElementById('nep-th-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('nep-th-header');
+    const columnData = document.getElementById('nep-th-data');     
+       const columnDataCells = document.querySelectorAll('.column-data:nth-child(3)'); // Select all cells in the second column
+        columnHeader.classList.toggle('hidden');
+        columnData.classList.toggle('hidden'); 
+    nepth.classList.toggle('hidden'); // Toggle visibility of header
+    nep-th-data.classList.toggle('hidden');
+
+        columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+document.getElementById('nep-pr-chk').addEventListener('click', function() {
+        const columnHeader = document.getElementById('nep-pr-header');
+        const columnData = document.getElementById('nep-pr-data');
+                
+        const columnDataCells = document.querySelectorAll('.column-data:nth-child(4)'); // Select all cells in the second column
+        columnHeader.classList.toggle('hidden'); 
+        columnData.classList.toggle('hidden');
+
+    neppr.classList.toggle('hidden'); // Toggle visibility of header
+    nep-pr-data.classList.toggle('hiddem');
+
+    columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+  document.getElementById('sci-th-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('sci-th-header');
+    const columnData = document.getElementById('sci-th-data');
+     
+    const columnDataCells = document.querySelectorAll('.column-data:nth-child(5)'); // Select all cells in the second column
+    
+    columnHeader.classList.toggle('hidden'); 
+    columnData.classList.toggle('hidden');
+
+        scith.classList.toggle('hidden'); // Toggle visibility of header
+    sci-th-data.classList.toggle('hiddem');
+            columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+document.getElementById('sci-pr-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('sci-pr-header');
+      const columnData = document.getElementById('sci-pr-data');
+
+            const columnDataCells = document.querySelectorAll('.column-data:nth-child(6)'); // Select all cells in the second column
+            
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+
+        scipr.classList.toggle('hidden'); // Toggle visibility of header
+        sci-pr-data.classList.toggle('hiddem'); // Toggle visibility of data
+    
+        columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+
+          document.getElementById('math-th-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('math-th-header');
+     const columnData = document.getElementById('math-th-data');
+
+    const columnDataCells = document.querySelectorAll('.column-data:nth-child(7)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+     columnData.classList.toggle('hidden'); 
+
+           mathth.classList.toggle('hidden'); // Toggle visibility of header
+           math-th-data.classList.toggle('hiddem'); // toggle math data
+        
+        
+            columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+   document.getElementById('math-pr-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('math-pr-header');
+    const columnData = document.getElementById('math-pr-data');
+    
+    const columnDataCells = document.querySelectorAll('.column-data:nth-child(8)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+
+        mathpr.classList.toggle('hidden'); // Toggle visibility of header
+        math-pr-data.classList.toggle('hiddem'); // toggle math PR data        
+    
+    columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+           document.getElementById('soc-th-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('soc-th-header');
+    const columnData = document.getElementById('soc-th-data');
+            const columnDataCells = document.querySelectorAll('.column-data:nth-child(9)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+    socth.classList.toggle('hidden'); // Toggle visibility of header
+    soc-th-data.classList.toggle('hidden'); // toggle data
+            columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+         document.getElementById('soc-pr-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('soc-pr-header');
+    const columnData = document.getElementById('soc-pr-data');
+            const columnDataCells = document.querySelectorAll('.column-data:nth-child(9)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+    socpr.classList.toggle('hidden'); // Toggle visibility of header
+    soc-pr-data.classList.toggle('hidden'); // toggle data
+            columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+         document.getElementById('comp-th-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('comp-th-header');
+    const columnData = document.getElementById('comp-th-data');
+            const columnDataCells = document.querySelectorAll('.column-data:nth-child(9)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+    compth.classList.toggle('hidden'); // Toggle visibility of header
+    comp-th-data.classList.toggle('hidden'); // toggle data
+            columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+              document.getElementById('comp-pr-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('comp-pr-header');
+    const columnData = document.getElementById('comp-pr-data');
+            const columnDataCells = document.querySelectorAll('.column-data:nth-child(9)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+    comppr.classList.toggle('hidden'); // Toggle visibility of header
+    comp-pr-data.classList.toggle('hidden'); // toggle data
+            columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+        document.getElementById('o-math-th-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('o-math-th-header');
+    const columnData = document.getElementById('o-math-th-data');
+    
+    const columnDataCells = document.querySelectorAll('.column-data:nth-child(2)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+    omathth.classList.toggle('hidden'); // Toggle visibility of header
+    o-math-th-data.classList.toggle('hidden'); // Toggle visibility of header
+    
+    columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+        document.getElementById('o-math-pr-chk').addEventListener('click', function() {
+    const columnHeader = document.getElementById('o-math-pr-header');
+    const columnData = document.getElementById('o-math-pr-data');
+    
+    const columnDataCells = document.querySelectorAll('.column-data:nth-child(2)'); // Select all cells in the second column
+            columnHeader.classList.toggle('hidden'); 
+            columnData.classList.toggle('hidden'); 
+    omathpr.classList.toggle('hidden'); // Toggle visibility of header
+    o-math-pr-data.classList.toggle('hidden'); // Toggle visibility of header
+    
+    columnDataCells.forEach(cell => {
+             cell.classList.toggle('hidden'); // Toggle visibility of data cells
+            });
+        });
+
+
+
+  const toggleButton = document.getElementById('toggleButton');
+  const contentDiv = document.getElementById('contentDiv');
+
+  toggleButton.addEventListener('click', () => {
+    // Toggles the 'hidden' class on the contentDiv
+    contentDiv.classList.toggle('hidden');
+    
+    // Optional: Change button text based on visibility
+    if (contentDiv.classList.contains('hidden')) {
+      toggleButton.textContent = 'Show Content';
+    } else {
+      toggleButton.textContent = 'Hide Content';
+    }
+  });
+
+function toggleDivVisibility() {
+  const divElement = document.getElementById('myDiv');
+  if (divElement.classList.contains('hidden')) {
+    divElement.classList.remove('hidden');
+  } else {
+    divElement.classList.add('hidden');
+  }
+}
+
+function toggleDiv() {
+  const element = document.getElementById('toggled-div');
+  // Toggle the 'hidden' class on the element
+  element.classList.toggle('hidden');
+}
+
+
+
+
+    </script>
